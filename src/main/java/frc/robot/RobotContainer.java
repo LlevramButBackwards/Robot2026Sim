@@ -91,6 +91,7 @@ public class RobotContainer {
 
 		autoChooser = AutoBuilder.buildAutoChooser();
 		autoChooser.addOption("Wheel Radius Characterization", buildWheelRadiusCalibrationCommand());
+		autoChooser.addOption("firstAutoLowk", PracticeAutoCommand());
 		SmartDashboard.putData("Auto Mode", autoChooser);
 
 		autoChooser.onChange((chosenCmd) -> { Robot.selectedAutoCommand = chosenCmd; });
@@ -454,7 +455,11 @@ public class RobotContainer {
 					String.format("DONE - Radius: %.5f inches. Update TunerConstants.", wheelRadiusInches));
 		}).withName("Wheel Radius Characterization");
 	}
-
+	public Command PracticeAutoCommand () {
+		return
+		Commands.sequence(Robot.Drivetrain.applyRequest(() -> drive.withVelocityX(1).withRotationalRate(0)).withTimeout(2),Robot.Intake.extendCommand(0.5), Robot.Intake.retractCommand(.5),new ShootFuelCommand(Robot.Shooter, Robot.Drivetrain).withTimeout(2.5));
+		
+	} 
 	public Command getAutonomousCommand() {
 		return autoChooser.getSelected();
 	}
