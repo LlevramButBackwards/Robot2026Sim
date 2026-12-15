@@ -101,6 +101,8 @@ public class IntakeSubsystem extends SubsystemWithMapleSimSimulation {
         SmartDashboard.putBoolean("Intake/Extension/IsExtended", isExtended);
         SmartDashboard.putBoolean("Intake/Extension/IsMoving", isExtensionMoving);
             // SmartDashboard.putNumber("Intake/GamePiecesHeld", simManager.getGamePiecesHeld());
+          SmartDashboard.putNumber("Intake/Roller/Output", m_intakeMotor.get());
+        SmartDashboard.putNumber("Intake/Sim/GamePiecesHeld", getGamePiecesHeldSimm());
 
         if (isExtensionMoving) {
             boolean timedOut = Timer.getFPGATimestamp() - extensionMoveStartTime >= 1.5;
@@ -127,14 +129,16 @@ public class IntakeSubsystem extends SubsystemWithMapleSimSimulation {
 
     public void intake(double speed) {
         m_intakeMotor.set(speed);
-
+ 
         if (this.Sim.isPresent()) Sim.get().startIntake();
     }
+    
+   
 
     public void stop() {
         m_intakeMotor.set(0);
 
-        if (this.Sim.isPresent()) Sim.get().stopIntake();
+        if (this.Sim.isPresent()) Sim.get().stopIntake();;
     }
 
     public Command intakeCommand(double speed) {
