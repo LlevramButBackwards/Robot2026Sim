@@ -93,6 +93,7 @@ public class RobotContainer {
 		autoChooser.addOption("Wheel Radius Characterization", buildWheelRadiusCalibrationCommand());
 		autoChooser.addOption("firstAutoLowk", PracticeAutoCommand());
 		SmartDashboard.putData("Auto Mode", autoChooser);
+		Robot.selectedAutoCommand = PracticeAutoCommand();
 
 		autoChooser.onChange((chosenCmd) -> { Robot.selectedAutoCommand = chosenCmd; });
 
